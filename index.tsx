@@ -31,7 +31,6 @@ type DiscordAccountUser = {
     username?: string;
     globalName?: string;
     global_name?: string;
-    discriminator?: string;
     avatar?: string;
     getAvatarURL?: (guildId?: string, size?: number, animated?: boolean) => string;
     user?: DiscordAccountUser;
@@ -118,7 +117,6 @@ function getNativeUsers() {
 function getNativeAccountName(user: DiscordAccountUser) {
     const globalName = user.globalName ?? user.global_name;
     if (globalName && user.username) return `${globalName} (@${user.username})`;
-    if (user.discriminator && user.discriminator !== "0") return `${user.username}#${user.discriminator}`;
     return user.username ?? user.id ?? "Unknown Account";
 }
 
@@ -274,9 +272,7 @@ async function decryptToken(payload: string, password: string) {
 }
 
 function getCurrentAccountName(user: any) {
-    if (user.tag) return user.tag;
     if (user.globalName) return `${user.globalName} (@${user.username})`;
-    if (user.discriminator && user.discriminator !== "0") return `${user.username}#${user.discriminator}`;
     return user.username ?? user.id;
 }
 
